@@ -1,0 +1,34 @@
+rules_version = '2';
+service cloud.firestore {
+  match /databases/{database}/documents {
+
+    // Nur diese drei E-Mail-Adressen dürfen die App nutzen (klein geschrieben eintragen).
+    function erlaubt() {
+      return request.auth != null
+        && request.auth.token.email.lower() in [
+          'EMAIL-PHILIPP@beispiel.de',
+          'EMAIL-LISA@beispiel.de',
+          'EMAIL-BRUDER@beispiel.de'
+        ];
+    }
+
+    // Jeder darf nur seinen eigenen Namen anlegen oder ändern.
+    match /personen/{uid} {
+      allow read: if erlaubt();
+      allow write: if erlaubt() && request.auth.uid == uid;
+    }
+
+    // Buchungen, Fahrten, Tankungen, Ausgaben, Zahlungen:
+    // alle dürfen lesen, eintragen nur unter eigenem Namen, löschen nur eigene Einträge.
+    match /{sammlung}/{eintrag} {
+      allow read: if erlaubt()
+        && sammlung in ['buchungen', 'fahrten', 'tankungen', 'ausgaben', 'zahlungen'];
+      allow create: if erlaubt()
+        && sammlung in ['buchungen', 'fahrten', 'tankungen', 'ausgaben', 'zahlungen']
+        && request.resource.data.uid == request.auth.uid;
+      allow delete: if erlaubt()
+        && sammlung in ['buchungen', 'fahrten', 'tankungen', 'ausgaben', 'zahlungen']
+        && resource.data.uid == request.auth.uid;
+    }
+  }
+}
