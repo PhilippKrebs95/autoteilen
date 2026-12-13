@@ -1,0 +1,132 @@
+:root {
+  --bg: #f6f7f9;
+  --karte: #ffffff;
+  --text: #16181d;
+  --leise: #646b76;
+  --linie: #e3e6ea;
+  --akzent: #0f766e;
+  --akzent-hell: #e6f4f2;
+  --rot: #b42318;
+  --rot-hell: #fdecea;
+  --gruen: #067647;
+  --gruen-hell: #e7f6ee;
+  --gelb-hell: #fff6dd;
+  --radius: 14px;
+}
+@media (prefers-color-scheme: dark) {
+  :root {
+    --bg: #101214;
+    --karte: #1a1d21;
+    --text: #eef0f2;
+    --leise: #9aa2ad;
+    --linie: #2b3036;
+    --akzent: #2dd4bf;
+    --akzent-hell: #12302d;
+    --rot: #f97066;
+    --rot-hell: #3a1714;
+    --gruen: #47cd89;
+    --gruen-hell: #12301f;
+    --gelb-hell: #3a3010;
+  }
+}
+* { box-sizing: border-box; }
+html, body { margin: 0; background: var(--bg); color: var(--text); }
+body {
+  font: 16px/1.45 -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif;
+  -webkit-text-size-adjust: 100%;
+}
+#app { max-width: 640px; margin: 0 auto; min-height: 100vh; }
+.laden { padding: 40vh 16px 0; text-align: center; color: var(--leise); }
+
+header {
+  position: sticky; top: 0; z-index: 5;
+  padding: calc(env(safe-area-inset-top) + 10px) 16px 10px;
+  background: var(--bg);
+  display: flex; align-items: center; justify-content: space-between;
+}
+header h1 { font-size: 22px; margin: 0; }
+header .wer { color: var(--leise); font-size: 14px; }
+
+main { padding: 4px 16px calc(env(safe-area-inset-bottom) + 90px); }
+
+nav.tabs {
+  position: fixed; left: 0; right: 0; bottom: 0; z-index: 10;
+  background: var(--karte); border-top: 1px solid var(--linie);
+  display: flex; justify-content: center;
+  padding-bottom: env(safe-area-inset-bottom);
+}
+nav.tabs button {
+  flex: 1; max-width: 128px; border: 0; background: none; color: var(--leise);
+  padding: 8px 2px 8px; font-size: 11px; display: flex; flex-direction: column; align-items: center; gap: 2px;
+}
+nav.tabs button .sym { font-size: 21px; line-height: 1.1; }
+nav.tabs button.aktiv { color: var(--akzent); font-weight: 600; }
+
+.karte {
+  background: var(--karte); border: 1px solid var(--linie); border-radius: var(--radius);
+  padding: 14px 16px; margin: 0 0 12px;
+}
+.karte h2 { font-size: 17px; margin: 0 0 8px; }
+.karte h3 { font-size: 15px; margin: 12px 0 6px; }
+.leise { color: var(--leise); font-size: 14px; }
+.gross { font-size: 26px; font-weight: 700; }
+.zeile { display: flex; justify-content: space-between; gap: 12px; align-items: baseline; padding: 6px 0; border-bottom: 1px solid var(--linie); }
+.zeile:last-child { border-bottom: 0; }
+.zeile .rechts { text-align: right; white-space: nowrap; }
+.status { border-radius: var(--radius); padding: 14px 16px; margin-bottom: 12px; }
+.status.frei { background: var(--gruen-hell); }
+.status.belegt { background: var(--gelb-hell); }
+.plus { color: var(--gruen); font-weight: 600; }
+.minus { color: var(--rot); font-weight: 600; }
+.hinweis { background: var(--gelb-hell); border-radius: 10px; padding: 10px 12px; font-size: 14px; margin: 8px 0; }
+.fehler { background: var(--rot-hell); color: var(--rot); border-radius: 10px; padding: 10px 12px; font-size: 14px; margin: 8px 0; }
+
+label { display: block; font-size: 14px; color: var(--leise); margin: 10px 0 4px; }
+input, select, textarea {
+  width: 100%; font: inherit; color: var(--text); background: var(--bg);
+  border: 1px solid var(--linie); border-radius: 10px; padding: 11px 12px;
+  -webkit-appearance: none; appearance: none;
+}
+input[type="checkbox"] { width: 22px; height: 22px; padding: 0; vertical-align: middle; -webkit-appearance: checkbox; appearance: auto; }
+.check { display: flex; gap: 10px; align-items: center; color: var(--text); font-size: 16px; margin-top: 12px; }
+.zwei { display: grid; grid-template-columns: 1fr 1fr; gap: 10px; }
+.zwei label { margin-top: 10px; }
+
+button.haupt, button.zweit, button.klein {
+  font: inherit; border: 0; border-radius: 12px; cursor: pointer;
+}
+button.haupt { width: 100%; background: var(--akzent); color: #fff; padding: 13px; font-weight: 600; margin-top: 14px; }
+@media (prefers-color-scheme: dark) { button.haupt { color: #06201d; } }
+button.zweit { width: 100%; background: var(--akzent-hell); color: var(--akzent); padding: 12px; font-weight: 600; margin-top: 10px; }
+button.klein { background: none; color: var(--rot); padding: 4px 6px; font-size: 13px; }
+button.klein.akzent { color: var(--akzent); }
+.zeile.markiert { background: var(--akzent-hell); border-radius: 8px; padding-left: 6px; padding-right: 6px; }
+button.link { background: none; border: 0; color: var(--akzent); font: inherit; padding: 6px 0; }
+button:disabled { opacity: .5; }
+
+.kalkopf { display: flex; align-items: center; justify-content: space-between; margin-bottom: 10px; }
+.kalkopf b { font-size: 17px; }
+.pfeil { font: inherit; font-size: 22px; line-height: 1; width: 42px; height: 36px; border: 0; border-radius: 10px; background: var(--akzent-hell); color: var(--akzent); cursor: pointer; }
+.kalender { display: grid; grid-template-columns: repeat(7, 1fr); gap: 4px; }
+.kalender .wt { text-align: center; font-size: 12px; color: var(--leise); }
+.ktag {
+  font: inherit; font-size: 15px; color: var(--text); background: var(--bg); border: 1px solid transparent;
+  border-radius: 10px; min-height: 46px; padding: 5px 0 4px; cursor: pointer;
+  display: flex; flex-direction: column; align-items: center; gap: 4px;
+}
+.ktag.fremd { opacity: .4; }
+.ktag.heute { border-color: var(--linie); font-weight: 700; }
+.ktag.aktiv { border-color: var(--akzent); background: var(--akzent-hell); color: var(--akzent); font-weight: 700; }
+.ktag .wer { display: flex; gap: 3px; height: 8px; }
+.farbe { display: inline-block; width: 8px; height: 8px; border-radius: 50%; vertical-align: middle; }
+.legende { display: flex; flex-wrap: wrap; align-items: center; gap: 6px 14px; font-size: 13px; color: var(--leise); margin-top: 10px; }
+.legende span { display: inline-flex; align-items: center; gap: 5px; }
+.legende .link { margin-left: auto; font-size: 14px; }
+.leiste { position: relative; height: 26px; background: var(--bg); border: 1px solid var(--linie); border-radius: 8px; margin: 8px 0 2px; overflow: hidden; }
+.leiste .block { position: absolute; top: 0; bottom: 0; opacity: .85; }
+.skala { display: flex; justify-content: space-between; font-size: 11px; color: var(--leise); }
+
+.modal { position: fixed; inset: 0; background: rgba(0,0,0,.4); display: flex; align-items: center; justify-content: center; padding: 16px; z-index: 20; }
+.modal .karte { width: 100%; max-width: 420px; }
+.anmelden { padding: calc(env(safe-area-inset-top) + 12vh) 16px 16px; }
+.anmelden h1 { font-size: 28px; margin: 0 0 4px; }
